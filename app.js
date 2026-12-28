@@ -62,16 +62,7 @@ meta=null;
 return rows;
 }
 let rows=[],meta=null;
-for(const raw of src.split(/\r?\n/)){
-const line=raw.trim();
-if(line.startsWith("#EXTINF:")){
-const a={};for(const m of line.matchAll(/([\w-]+)="([^"]*)"/g))a[m[1].toLowerCase()]=m[2];
-meta={name:line.slice(line.lastIndexOf(",")+1).trim(),country:a["tvg-country"]||"",category:a["group-title"]||"General",language:a["tvg-language"]||"",id:a["tvg-id"]||""};
-}else if(line.startsWith("http")&&meta){
-rows.push({...meta,id:meta.id||norm(meta.name)+norm(meta.country),urls:[line]});meta=null;
-}}
-return rows;
-}
+
 function dedupe(rows){
 const map=new Map();
 for(const c of rows){
