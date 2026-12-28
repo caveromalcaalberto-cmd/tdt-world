@@ -14,12 +14,6 @@ const continentCodes={
 for(const [continent,codes] of Object.entries(continentCodes)){
   for(const code of codes.split(" "))continentMap[code]=continent;
 }
-"US":"América","CA":"América","MX":"América","PE":"América","AR":"América","BR":"América","CL":"América","CO":"América","EC":"América","VE":"América","UY":"América","PY":"América","BO":"América","CR":"América","PA":"América","CU":"América","DO":"América",
-"ES":"Europa","FR":"Europa","DE":"Europa","IT":"Europa","GB":"Europa","PT":"Europa","NL":"Europa","BE":"Europa","CH":"Europa","AT":"Europa","SE":"Europa","NO":"Europa","FI":"Europa","PL":"Europa","UA":"Europa","GR":"Europa","TR":"Europa",
-"CN":"Asia","JP":"Asia","KR":"Asia","IN":"Asia","PK":"Asia","TH":"Asia","VN":"Asia","ID":"Asia","PH":"Asia","MY":"Asia","SG":"Asia","IL":"Asia","AE":"Asia","SA":"Asia",
-"ZA":"África","NG":"África","KE":"África","GH":"África","EG":"África","MA":"África","TN":"África","DZ":"África",
-"AU":"Oceanía","NZ":"Oceanía","FJ":"Oceanía"
-};
 const norm=s=>(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function parseM3U(src){
