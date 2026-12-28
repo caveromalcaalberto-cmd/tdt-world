@@ -3,7 +3,17 @@ const $=id=>document.getElementById(id);
 let all=[],hls=null;
 const favKey="tdt-world-favorites-v2";
 const favorites=new Set(JSON.parse(localStorage.getItem(favKey)||"[]"));
-const continentMap={
+const continentMap={};
+const continentCodes={
+"América":"AG AI AW BB BL BM BQ BS BZ CA CL CO CR CU CW DM DO EC FK GD GF GL GP GT GY HN HT JM KN KY LC MF MQ MS MX NI PA PE PM PR PY SR SV SX TC TT US UY VC VE VG VI AR BO BR",
+"Europa":"AD AL AT AX BA BE BG BY CH CZ DE DK EE ES FI FO FR GB GG GI GR HR HU IE IM IS IT JE LI LT LU LV MC MD ME MK MT NL NO PL PT RO RS SE SI SJ SK SM TR UA VA XK",
+"Asia":"AE AF AM AZ BD BH BN BT CN GE HK ID IN IQ IR JO JP KG KH KP LA LB LK MM MN MO MV MY NP OM PH PK PS QA SA SG SY TH TJ TL TM TW UZ VN YE",
+"África":"AO BF BI BJ BW CD CF CG CI CM CV DJ DZ EG EH ER ET GA GH GM GN GQ GW KE KM LR LS LY MA MG ML MR MU MW MZ NA NE NG RW SC SD SL SN SO SS ST SZ TD TG TN TZ UG ZA ZM ZW",
+"Oceanía":"AS AU CK FJ FM GU KI MH MP NC NF NR NU NZ PF PG PW SB TK TO TV VU WF WS"
+};
+for(const [continent,codes] of Object.entries(continentCodes)){
+  for(const code of codes.split(" "))continentMap[code]=continent;
+}
 "US":"América","CA":"América","MX":"América","PE":"América","AR":"América","BR":"América","CL":"América","CO":"América","EC":"América","VE":"América","UY":"América","PY":"América","BO":"América","CR":"América","PA":"América","CU":"América","DO":"América",
 "ES":"Europa","FR":"Europa","DE":"Europa","IT":"Europa","GB":"Europa","PT":"Europa","NL":"Europa","BE":"Europa","CH":"Europa","AT":"Europa","SE":"Europa","NO":"Europa","FI":"Europa","PL":"Europa","UA":"Europa","GR":"Europa","TR":"Europa",
 "CN":"Asia","JP":"Asia","KR":"Asia","IN":"Asia","PK":"Asia","TH":"Asia","VN":"Asia","ID":"Asia","PH":"Asia","MY":"Asia","SG":"Asia","IL":"Asia","AE":"Asia","SA":"Asia",
