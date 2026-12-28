@@ -17,6 +17,50 @@ for(const [continent,codes] of Object.entries(continentCodes)){
 const norm=s=>(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function parseM3U(src){
+const countryAliases={
+"peru":"PE","perú":"PE",
+"united states":"US","usa":"US","estados unidos":"US",
+"canada":"CA","mexico":"MX","méxico":"MX",
+"brazil":"BR","brasil":"BR",
+"argentina":"AR","chile":"CL","colombia":"CO",
+"ecuador":"EC","venezuela":"VE","bolivia":"BO",
+"paraguay":"PY","uruguay":"UY",
+"spain":"ES","españa":"ES","france":"FR",
+"germany":"DE","italy":"IT","italia":"IT",
+"united kingdom":"GB","portugal":"PT",
+"japan":"JP","china":"CN","india":"IN",
+"australia":"AU","new zealand":"NZ",
+"south africa":"ZA"
+};
+let rows=[],meta=null;
+for(const raw of src.split(/\r?\n/)){
+const line=raw.trim();
+if(line.startsWith("#EXTINF:")){
+const a={};
+for(const m of line.matchAll(/([\w-]+)="([^"]*)"/g))
+a[m[1].toLowerCase()]=m[2];
+const name=line.slice(line.lastIndexOf(",")+1).trim();
+let country=(a["tvg-country"]||"").split(";")[0].trim().toUpperCase();
+if(!country){
+const matches=[...name.matchAll(/\(([^)]+)\)/g)];
+for(const m of matches){
+const found=countryAliases[m[1].trim().toLowerCase()];
+if(found){country=found;break;}
+}
+}
+meta={
+name,
+country,
+category:a["group-title"]||"General",
+language:a["tvg-language"]||"",
+id:a["tvg-id"]||""
+};
+}else if(line.startsWith("http")&&meta){
+rows.push({...meta,id:meta.id||norm(meta.name)+norm(meta.country),urls:[line]});
+meta=null;
+}}
+return rows;
+}
 let rows=[],meta=null;
 for(const raw of src.split(/\r?\n/)){
 const line=raw.trim();
