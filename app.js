@@ -60,8 +60,7 @@ rows.push({...meta,id:meta.id||norm(meta.name)+norm(meta.country),urls:[line]});
 meta=null;
 }}
 return rows;
-}
-let rows=[],meta=null;
+
 
 function dedupe(rows){
 const map=new Map();
